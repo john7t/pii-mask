@@ -26,7 +26,7 @@ jobs:
           curl -fL -o public/models/PP-OCRv5_mobile_det.tar $base/PP-OCRv5_mobile_det_onnx_infer.tar
           curl -fL -o public/models/PP-OCRv5_mobile_rec.tar $base/PP-OCRv5_mobile_rec_onnx_infer.tar
       - run: pip install pillow && python3 make_icons.py
-      - run: ./build.sh
+      - run: sh build.sh
       - uses: actions/configure-pages@v5
         with:
           enablement: true
