@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>個資遮罩</title>
+<meta name="description" content="截圖個資在本機遮罩：姓名只露第一字、手機遮後6碼。圖片不上傳，離線可用。">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#232328">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="個資遮罩">
+<link rel="icon" href="./icon-180.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;
+         background:#f5f6f8; color:#1e1e1e; padding:16px 12px 40px; }
+  h1 { font-size:26px; margin:4px 0 2px; }
+  .sub { color:#666; font-size:14px; margin:0 0 14px; line-height:1.5; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  button { font-size:16px; padding:12px 16px; border-radius:12px; border:1px solid #d8dbe0;
+           background:#fff; color:#1e1e1e; cursor:pointer; }
+  button.primary { background:#232328; color:#fff; border-color:#232328; }
+  body.busy button { opacity:.55; pointer-events:none; }
+  #status { background:#fff; border:1px solid #e3e6ea; border-radius:12px;
+            padding:10px 12px; font-size:14px; line-height:1.55; margin-bottom:12px; }
+  #preview { display:none; margin:0 auto; border-radius:12px; max-width:100%;
+             touch-action:none; box-shadow:0 2px 14px rgba(0,0,0,.12); }
+  #list { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0; }
+  .chip { font-size:13px; padding:7px 10px; border-radius:999px; }
+  .chip.off { opacity:.45; text-decoration:line-through; }
+  #exportBar { display:none; }
+  details { margin-top:16px; background:#fff; border:1px solid #e3e6ea; border-radius:12px; padding:10px 12px; }
+  summary { font-size:15px; cursor:pointer; }
+  textarea { width:100%; margin-top:8px; font-size:15px; padding:8px; border-radius:8px; border:1px solid #d8dbe0; }
+  .note { color:#888; font-size:13px; line-height:1.6; margin-top:14px; }
+</style>
+</head>
+<body>
+<h1>⬛ 個資遮罩</h1>
+<p class="sub">姓名只露第一字、手機遮後 6 碼（0912******）。<br>
+辨識在你的手機本機完成，圖片不上傳；第一次需連網下載模型，之後離線可用。</p>
+
+<div class="row">
+  <button class="primary" id="pickBtn">📷 選截圖</button>
+  <button id="pasteBtn">📋 貼上截圖</button>
+  <button id="demoBtn">用假圖試試</button>
+  <input type="file" id="fileInput" accept="image/*" hidden>
+</div>
+
+<div id="status">選一張截圖開始。建議先按「用假圖試試」確認模型下載完成，再加入主畫面離線使用。</div>
+
+<canvas id="preview"></canvas>
+<div id="list"></div>
+
+<div class="row" id="exportBar">
+  <button class="primary" id="shareBtn">分享遮罩圖</button>
+  <button id="saveBtn">存圖</button>
+</div>
+
+<details>
+  <summary>自訂敏感詞（每行一個，只存在這台手機）</summary>
+  <textarea id="customWords" rows="3" placeholder="例如：店名、客人暱稱、帳號"></textarea>
+</details>
+
+<p class="note">自動辨識可能漏抓小字、灰字或暱稱，分享前請逐格確認；漏掉的可以直接在圖上拖曳補框。
+原截圖不會被刪除，請自行到相簿清理。</p>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"background_color":"#f5f6f8","description":"截圖個資在本機遮罩，離線可用，圖片不上傳","display":"standalone","icons":[{"sizes":"180x180","src":"./icon-180.png","type":"image/png"},{"purpose":"any maskable","sizes":"512x512","src":"./icon-512.png","type":"image/png"}],"lang":"zh-Hant","name":"個資遮罩","scope":"./","short_name":"個資遮罩","start_url":"./","theme_color":"#232328"}

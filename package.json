@@ -1,0 +1,10 @@
+{
+  "name": "pii-mask",
+  "version": "0.1.0",
+  "description": "Offline PWA that masks PII in screenshots on-device (PaddleOCR)",
+  "type": "module",
+  "private": true,
+  "scripts": { "build": "./build.sh" },
+  "dependencies": { "@paddleocr/paddleocr-js": "0.4.2" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
